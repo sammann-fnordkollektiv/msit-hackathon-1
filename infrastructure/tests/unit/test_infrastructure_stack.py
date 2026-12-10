@@ -8,7 +8,7 @@ def get_template() -> Template:
     stack = StaticSiteStack(
         app,
         "TestStaticSiteStack",
-        github_repo="sammann-fnordkollektiv/msit-hackathon-1",
+        github_repo="sammann-fnordkollektiv@8333551/msit-hackathon-1@1489607541",
     )
     return Template.from_stack(stack)
 
