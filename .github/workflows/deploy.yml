@@ -42,12 +42,13 @@ jobs:
 
       - name: Do convert ./README.md to out/index.html
         run: |
+          pip install -r requirements.txt
           chmod +x scripts/do-convert-readme-to-index-html.sh
           ./scripts/do-convert-readme-to-index-html.sh
 
-      - name: Upload index.html to S3 and invalidate CloudFront
+      - name: Upload out-folder to S3 and invalidate CloudFront # TODO maybe extract all css and js into one file.
         run: |  # TODO FIXME same as above but with index.html?
-          aws s3 cp out/index.html s3://${{ vars.S3_BUCKET_NAME }}/index.html --content-type "text/html"
+          aws s3 sync out/ s3://${{ vars.S3_BUCKET_NAME }}/ --delete
           
           if [ -n "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" ]; then
             aws cloudfront create-invalidation --distribution-id ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }} --paths "/index.html"
