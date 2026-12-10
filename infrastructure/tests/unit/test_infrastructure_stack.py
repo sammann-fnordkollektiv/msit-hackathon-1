@@ -2,22 +2,21 @@ import aws_cdk as cdk
 from aws_cdk.assertions import Match, Template
 from infrastructure.infrastructure_stack import StaticSiteStack
 
+# TODO -> vars?
+index_html = "index.html"
+oidc_domain = "token.actions.githubusercontent.com"
+sts_audience = "sts.amazonaws.com"
+github_repo = "sammann-fnordkollektiv@8333551/msit-hackathon-1@1489607541"
+
 
 def get_template() -> Template:
     app = cdk.App()
     stack = StaticSiteStack(
         app,
         "TestStaticSiteStack",
-        github_repo="sammann-fnordkollektiv@8333551/msit-hackathon-1@1489607541",
+        github_repo=github_repo,
     )
     return Template.from_stack(stack)
-
-
-# TODO -> vars?
-index_html = "index.html"
-oidc_domain = "token.actions.githubusercontent.com"
-sts_audience = "sts.amazonaws.com"
-github_repo = "sammann-fnordkollektiv/msit-hackathon-1"
 
 
 ###############################################################################
