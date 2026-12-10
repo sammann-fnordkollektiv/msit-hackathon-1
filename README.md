@@ -3,7 +3,7 @@
 * Monday, 04. until Friday, 08.01.2027.
 
 [![Deploy Status](https://github.com/sammann-fnordkollektiv/msit-hackathon-1/actions/workflows/deploy.yml/badge.svg)](https://github.com/sammann-fnordkollektiv/msit-hackathon-1/actions/workflows/deploy.yml)
-🌐 **Live-Vorschau:** [LIVE_URL](LIVE_URL)
+[🌐 **Live-Preview**](https://d326792rklf3c5.cloudfront.net)
 
 
 # Resources
