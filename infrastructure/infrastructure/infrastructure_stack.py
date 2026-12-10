@@ -75,6 +75,7 @@ class StaticSiteStack(Stack):
         #######################################################################
 
         bucket.grant_write(deploy_role)
+        bucket.grant_read_write(deploy_role)  # s3:ListBucket
 
         #######################################################################
         # 5. Allow github role to do cdk deployments
