@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 
-ENV_DIR="./.env"
+ENV_DIR="./.env/outputs.file"
+
+pytest
 
 cdk deploy \
 --require-approval \
