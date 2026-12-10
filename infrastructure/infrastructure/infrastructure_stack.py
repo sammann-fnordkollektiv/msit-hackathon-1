@@ -116,4 +116,6 @@ class StaticSiteStack(Stack):
         CfnOutput(self, "BucketName", value=bucket.bucket_name)
         CfnOutput(self, "RoleArn", value=deploy_role.role_arn)
         CfnOutput(self, "DistributionId", value=distribution.distribution_id)
-        CfnOutput(self, "WebsiteURL", value=bucket.bucket_website_url)
+        CfnOutput(
+            self, "WebsiteURL", value=f"https://{distribution.distribution_domain_name}"
+        )
