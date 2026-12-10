@@ -74,7 +74,6 @@ class StaticSiteStack(Stack):
         # 4. IAM role is allowed to deploy into S3 bucket
         #######################################################################
 
-        bucket.grant_write(deploy_role)
         bucket.grant_read_write(deploy_role)  # s3:ListBucket
 
         #######################################################################
