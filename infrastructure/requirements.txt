@@ -12,10 +12,7 @@ fonttools==4.69.1
 iniconfig==2.3.1
 jsii==1.143.0
 kiwisolver==1.5.1
-matplotlib==3.11.2
-numpy==2.4.6
 packaging==26.4
-pillow==13.0.0
 pluggy==1.7.0
 publication==0.0.3
 Pygments==2.21.0
