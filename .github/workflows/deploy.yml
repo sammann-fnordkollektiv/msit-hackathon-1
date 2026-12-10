@@ -1,0 +1,32 @@
+name: Build index.html and Deploy to S3
+
+on:
+  push:
+    branches:
+      - main  
+
+permissions:
+  id-token: write # required for oidc authentikation with AWS
+  contents: read  # required for checking out this repo
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Do convert ./README.md to out/index.html
+        run: |
+          chmod +x scripts/do-convert-readme-to-index-html.sh
+          ./scripts/do-convert-readme-to-index-html.sh
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-central-1 # TODO FIXME create deploy.yml and pass env.CDK_DEFAULT_REGION
+
+      - name: Upload index.html to S3
+        run: |
+          aws s3 cp out/index.html s3://${{ vars.S3_BUCKET_NAME }}/index.html --content-type "text/html"
