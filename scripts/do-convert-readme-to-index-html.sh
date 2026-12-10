@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 
+import os
+import shutil
 import subprocess
 import threading
 import time
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import markdown
 
@@ -15,6 +17,12 @@ output_path = output_dir / "index.html"
 print(f"[INFO]: Create {output_path}")
 
 output_dir.mkdir(parents=True, exist_ok=True)
+
+# Copy 3rd_party assets to out/ for local and S3
+src_assets = project_dir / "3rd_party" / "slopstrap" / "dist"
+dst_assets = output_dir / "assets"
+if src_assets.exists():
+    shutil.copytree(src_assets, dst_assets, dirs_exist_ok=True)
 
 markdown_text = readme_path.read_text(encoding="utf-8")
 content_html = markdown.markdown(
@@ -28,8 +36,8 @@ html = f"""<!doctype html>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>README</title>
-<link rel="stylesheet" href="../3rd_party/slopstrap/dist/slopstrap.css">
-<script src="../3rd_party/slopstrap/dist/slopstrap.js" defer></script>
+    <link rel="stylesheet" href="assets/slopstrap.css">
+    <script src="assets/slopstrap.js" defer></script>
   </head>
   <body class="slop-body slop-grid-bg">
     <div class="slop-orb-layer" aria-hidden="true">
@@ -48,29 +56,4 @@ html = f"""<!doctype html>
 """
 
 output_path.write_text(html, encoding="utf-8")
-
-print(f"[INFO]: Start server")
-
-server = ThreadingHTTPServer(
-    ("127.0.0.1", 8000),
-    lambda *args, **kwargs: SimpleHTTPRequestHandler(
-        *args, directory=str(project_dir), **kwargs
-    ),
-)
-
-threading.Thread(target=server.serve_forever, daemon=True).start()
-
-url = "http://127.0.0.1:8000/out/"
-
-print(f"[INFO]: Open in firefox. Finish by pressing Ctrl + C.")
-
-
-time.sleep(0.3)
-subprocess.Popen(["firefox", url])
-
-try:
-    while True:
-        time.sleep(1)
-except KeyboardInterrupt:
-    server.shutdown()
-    print("\nFinished.")
+print("[GOOD]: Build finished.")
