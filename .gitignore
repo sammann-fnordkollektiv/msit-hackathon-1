@@ -1,2 +1,7 @@
 **/out/*
 **/.venv/*
+**/.scripts/*
+**/.env/*
+**/.vscode*
+**/msit-hackathon-1.code-workspace*
+
