@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+ENV_DIR="./.env"
+
+cdk deploy \
+--require-approval \
+--outputs-file "${ENV_DIR}"
