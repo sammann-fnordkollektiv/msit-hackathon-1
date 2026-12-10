@@ -77,7 +77,18 @@ class StaticSiteStack(Stack):
         bucket.grant_write(deploy_role)
 
         #######################################################################
-        # 5. CloudFront with HTTPS
+        # 5. Allow github role to do cdk deployments
+        #######################################################################
+
+        deploy_role.add_to_policy(
+            iam.PolicyStatement(
+                actions=["sts:AssumeRole"],
+                resources=[f"arn:aws:iam::{self.account}:role/cdk-*"],
+            )
+        )
+
+        #######################################################################
+        # 6. CloudFront with HTTPS
         #
         # Cost: 1 TB data transfer and 10.000.000 requests / month
         #######################################################################
@@ -92,13 +103,17 @@ class StaticSiteStack(Stack):
             ),
         )
 
-        # Der GitHub-Rolle erlauben, den CloudFront-Cache nach dem Upload zu leeren
+        #######################################################################
+        # 7. Allow github role to flush the cash
+        #######################################################################
+
         distribution.grant_create_invalidation(deploy_role)
 
         #######################################################################
-        # Outputs for github configuration
+        # 8. Outputs for github configuration
         #######################################################################
 
         CfnOutput(self, "BucketName", value=bucket.bucket_name)
         CfnOutput(self, "RoleArn", value=deploy_role.role_arn)
+        CfnOutput(self, "DistributionId", value=distribution.distribution_id)
         CfnOutput(self, "WebsiteURL", value=bucket.bucket_website_url)
